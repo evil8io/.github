@@ -1,12 +1,23 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Renovate merges each non-major update after every check of the PR passes",
+  "description": "Renovate merges each non-major update after every check of the PR passes, 3 days after the release",
   "platformAutomerge": false,
   "packageRules": [
     {
-      "description": "Merge each non-major update after every check of the PR passes",
-      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest", "lockFileMaintenance"],
+      "description": "Merge each minor, patch, and digest update after every check of the PR passes. Wait 3 days after the release, so that a bad or malicious release can be found and removed first.",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true,
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Merge each pin and each lock file update after every check of the PR passes. Renovate does not apply a release age to them.",
+      "matchUpdateTypes": ["pin", "pinDigest", "lockFileMaintenance"],
       "automerge": true
+    },
+    {
+      "description": "Do not hold a digest update that does not have a release date, because Renovate cannot measure its age",
+      "matchUpdateTypes": ["digest"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     }
   ]
 }

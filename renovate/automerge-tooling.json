@@ -1,20 +1,35 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Renovate merges the non-major updates of GitHub Actions and of the lint tools after every check of the PR passes",
+  "description": "Renovate merges the non-major updates of GitHub Actions and of the lint tools after every check of the PR passes, 3 days after the release",
   "platformAutomerge": false,
   "packageRules": [
     {
-      "description": "Merge each non-major update of a GitHub Action after every check of the PR passes",
+      "description": "Merge each minor, patch, and digest update of a GitHub Action after every check of the PR passes. Wait 3 days after the release, so that a bad or malicious release can be found and removed first.",
       "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "matchDepTypes": ["action"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true,
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Merge each pin of a GitHub Action after every check of the PR passes. Renovate does not apply a release age to a pin.",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "matchUpdateTypes": ["pin", "pinDigest"],
       "automerge": true
     },
     {
-      "description": "Merge each non-major update of a lint tool, because the pre-commit job of the PR runs the new version",
+      "description": "Merge each minor and patch update of a lint tool, because the pre-commit job of the PR runs the new version. Wait 3 days after the release.",
       "matchManagers": ["mise"],
       "matchDepNames": ["github:jdx/arbitre", "prek", "shellcheck"],
       "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true
+      "automerge": true,
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Do not hold a digest update that does not have a release date, because Renovate cannot measure its age",
+      "matchUpdateTypes": ["digest"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     }
   ]
 }
