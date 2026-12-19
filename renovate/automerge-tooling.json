@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Renovate merges the non-major updates of GitHub Actions and of the lint tools after every check of the PR passes, 3 days after the release",
+  "description": "Renovate merges the non-major updates of GitHub Actions and of mise, and each update of a lint tool, in one PR after every check of the PR passes, 3 days after the release",
   "platformAutomerge": false,
   "packageRules": [
     {
@@ -8,6 +8,7 @@
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["action"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "github actions and lint tools",
       "automerge": true,
       "minimumReleaseAge": "3 days"
     },
@@ -16,13 +17,22 @@
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["action"],
       "matchUpdateTypes": ["pin", "pinDigest"],
+      "groupName": "github actions and lint tools",
       "automerge": true
     },
     {
-      "description": "Merge each minor and patch update of a lint tool, because the pre-commit job of the PR runs the new version. Wait 3 days after the release.",
-      "matchManagers": ["mise"],
-      "matchDepNames": ["github:jdx/arbitre", "prek", "shellcheck"],
+      "description": "Merge each update of a lint tool, also a major update, because the pre-commit job of the PR runs the new version. Wait 3 days after the release.",
+      "matchDepNames": ["github:jdx/arbitre", "prek", "shellcheck", "golangci-lint", "golangci/golangci-lint"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "groupName": "github actions and lint tools",
+      "automerge": true,
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Merge each minor and patch update of mise, because the pre-commit job of the PR runs mise. Wait 3 days after the release.",
+      "matchDepNames": ["jdx/mise"],
       "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "github actions and lint tools",
       "automerge": true,
       "minimumReleaseAge": "3 days"
     },
