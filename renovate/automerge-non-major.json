@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate merges each non-major update after every check of the PR passes",
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Merge each non-major update after every check of the PR passes",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest", "lockFileMaintenance"],
+      "automerge": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate merges the non-major updates of GitHub Actions and of the lint tools after every check of the PR passes",
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Merge each non-major update of a GitHub Action after every check of the PR passes",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "Merge each non-major update of a lint tool, because the pre-commit job of the PR runs the new version",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["github:jdx/arbitre", "prek", "shellcheck"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    }
+  ]
+}
