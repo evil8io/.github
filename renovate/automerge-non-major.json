@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate merges each non-major update, and each major update of a lint tool, after every check of the PR passes, 3 days after the release",
+  "platformAutomerge": false,
+  "lockFileMaintenance": {
+    "schedule": ["* 5-8 * * 1"]
+  },
+  "packageRules": [
+    {
+      "description": "Merge each minor, patch, and digest update after every check of the PR passes. Wait 3 days after the release, so that a bad or malicious release can be found and removed first.",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true,
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Merge each pin and each lock file update after every check of the PR passes. Renovate does not apply a release age to them.",
+      "matchUpdateTypes": ["pin", "pinDigest", "lockFileMaintenance"],
+      "automerge": true
+    },
+    {
+      "description": "Merge each major update of a lint tool, because the lint job of the PR runs the new version. Wait 3 days after the release.",
+      "matchDepNames": ["github:jdx/arbitre", "prek", "shellcheck", "golangci-lint", "golangci/golangci-lint"],
+      "matchUpdateTypes": ["major"],
+      "automerge": true,
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Do not hold a digest update that does not have a release date, because Renovate cannot measure its age",
+      "matchUpdateTypes": ["digest"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    }
+  ]
+}
